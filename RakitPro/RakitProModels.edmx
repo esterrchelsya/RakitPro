@@ -1,0 +1,341 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="RakitProModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="BuildComponents">
+          <Key>
+            <PropertyRef Name="buildComponentsID" />
+          </Key>
+          <Property Name="buildComponentsID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="orderBuildsID" Type="int" Nullable="false" />
+          <Property Name="componentID" Type="int" Nullable="false" />
+          <Property Name="quantity" Type="int" Nullable="false" />
+          <Property Name="unitPrice" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BuildOrder">
+          <Key>
+            <PropertyRef Name="buildOrderID" />
+          </Key>
+          <Property Name="buildOrderID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="buildOrderCode" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="customerName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="customerPhone" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="totalPrice" Type="decimal" Precision="14" Scale="2" Nullable="false" />
+          <Property Name="orderDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="categoryID" />
+          </Key>
+          <Property Name="categoryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="categoryName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="isSingleUnit" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Component">
+          <Key>
+            <PropertyRef Name="componentID" />
+          </Key>
+          <Property Name="componentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="categoryID" Type="int" Nullable="false" />
+          <Property Name="componentName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="price" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OrderBuilds">
+          <Key>
+            <PropertyRef Name="orderBuildsID" />
+          </Key>
+          <Property Name="orderBuildsID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="buildOrderID" Type="int" Nullable="false" />
+          <Property Name="buildType" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="quantity" Type="int" Nullable="false" />
+          <Property Name="subtotal" Type="decimal" Precision="14" Scale="2" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_BuildComponents_Component">
+          <End Role="Component" Type="Self.Component" Multiplicity="1" />
+          <End Role="BuildComponents" Type="Self.BuildComponents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Component">
+              <PropertyRef Name="componentID" />
+            </Principal>
+            <Dependent Role="BuildComponents">
+              <PropertyRef Name="componentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BuildComponents_OrderBuilds">
+          <End Role="OrderBuilds" Type="Self.OrderBuilds" Multiplicity="1" />
+          <End Role="BuildComponents" Type="Self.BuildComponents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderBuilds">
+              <PropertyRef Name="orderBuildsID" />
+            </Principal>
+            <Dependent Role="BuildComponents">
+              <PropertyRef Name="orderBuildsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Component_Category">
+          <End Role="Category" Type="Self.Category" Multiplicity="1" />
+          <End Role="Component" Type="Self.Component" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category">
+              <PropertyRef Name="categoryID" />
+            </Principal>
+            <Dependent Role="Component">
+              <PropertyRef Name="categoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderBuilds_BuildOrder">
+          <End Role="BuildOrder" Type="Self.BuildOrder" Multiplicity="1" />
+          <End Role="OrderBuilds" Type="Self.OrderBuilds" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BuildOrder">
+              <PropertyRef Name="buildOrderID" />
+            </Principal>
+            <Dependent Role="OrderBuilds">
+              <PropertyRef Name="buildOrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="RakitProModelStoreContainer">
+          <EntitySet Name="BuildComponents" EntityType="Self.BuildComponents" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BuildOrder" EntityType="Self.BuildOrder" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Component" EntityType="Self.Component" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderBuilds" EntityType="Self.OrderBuilds" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_BuildComponents_Component" Association="Self.FK_BuildComponents_Component">
+            <End Role="Component" EntitySet="Component" />
+            <End Role="BuildComponents" EntitySet="BuildComponents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BuildComponents_OrderBuilds" Association="Self.FK_BuildComponents_OrderBuilds">
+            <End Role="OrderBuilds" EntitySet="OrderBuilds" />
+            <End Role="BuildComponents" EntitySet="BuildComponents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Component_Category" Association="Self.FK_Component_Category">
+            <End Role="Category" EntitySet="Category" />
+            <End Role="Component" EntitySet="Component" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderBuilds_BuildOrder" Association="Self.FK_OrderBuilds_BuildOrder">
+            <End Role="BuildOrder" EntitySet="BuildOrder" />
+            <End Role="OrderBuilds" EntitySet="OrderBuilds" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="RakitProModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="BuildComponents">
+          <Key>
+            <PropertyRef Name="buildComponentsID" />
+          </Key>
+          <Property Name="buildComponentsID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="orderBuildsID" Type="Int32" Nullable="false" />
+          <Property Name="componentID" Type="Int32" Nullable="false" />
+          <Property Name="quantity" Type="Int32" Nullable="false" />
+          <Property Name="unitPrice" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <NavigationProperty Name="Component" Relationship="Self.FK_BuildComponents_Component" FromRole="BuildComponents" ToRole="Component" />
+          <NavigationProperty Name="OrderBuilds" Relationship="Self.FK_BuildComponents_OrderBuilds" FromRole="BuildComponents" ToRole="OrderBuilds" />
+        </EntityType>
+        <EntityType Name="BuildOrder">
+          <Key>
+            <PropertyRef Name="buildOrderID" />
+          </Key>
+          <Property Name="buildOrderID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="buildOrderCode" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="customerName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="customerPhone" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="totalPrice" Type="Decimal" Precision="14" Scale="2" Nullable="false" />
+          <Property Name="orderDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="OrderBuilds" Relationship="Self.FK_OrderBuilds_BuildOrder" FromRole="BuildOrder" ToRole="OrderBuilds" />
+        </EntityType>
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="categoryID" />
+          </Key>
+          <Property Name="categoryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="categoryName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="isSingleUnit" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Component" Relationship="Self.FK_Component_Category" FromRole="Category" ToRole="Component" />
+        </EntityType>
+        <EntityType Name="Component">
+          <Key>
+            <PropertyRef Name="componentID" />
+          </Key>
+          <Property Name="componentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="categoryID" Type="Int32" Nullable="false" />
+          <Property Name="componentName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="price" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <NavigationProperty Name="BuildComponents" Relationship="Self.FK_BuildComponents_Component" FromRole="Component" ToRole="BuildComponents" />
+          <NavigationProperty Name="Category" Relationship="Self.FK_Component_Category" FromRole="Component" ToRole="Category" />
+        </EntityType>
+        <EntityType Name="OrderBuilds">
+          <Key>
+            <PropertyRef Name="orderBuildsID" />
+          </Key>
+          <Property Name="orderBuildsID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="buildOrderID" Type="Int32" Nullable="false" />
+          <Property Name="buildType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="quantity" Type="Int32" Nullable="false" />
+          <Property Name="subtotal" Type="Decimal" Precision="14" Scale="2" Nullable="false" />
+          <NavigationProperty Name="BuildComponents" Relationship="Self.FK_BuildComponents_OrderBuilds" FromRole="OrderBuilds" ToRole="BuildComponents" />
+          <NavigationProperty Name="BuildOrder" Relationship="Self.FK_OrderBuilds_BuildOrder" FromRole="OrderBuilds" ToRole="BuildOrder" />
+        </EntityType>
+        <Association Name="FK_BuildComponents_Component">
+          <End Role="Component" Type="Self.Component" Multiplicity="1" />
+          <End Role="BuildComponents" Type="Self.BuildComponents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Component">
+              <PropertyRef Name="componentID" />
+            </Principal>
+            <Dependent Role="BuildComponents">
+              <PropertyRef Name="componentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BuildComponents_OrderBuilds">
+          <End Role="OrderBuilds" Type="Self.OrderBuilds" Multiplicity="1" />
+          <End Role="BuildComponents" Type="Self.BuildComponents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderBuilds">
+              <PropertyRef Name="orderBuildsID" />
+            </Principal>
+            <Dependent Role="BuildComponents">
+              <PropertyRef Name="orderBuildsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderBuilds_BuildOrder">
+          <End Role="BuildOrder" Type="Self.BuildOrder" Multiplicity="1" />
+          <End Role="OrderBuilds" Type="Self.OrderBuilds" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BuildOrder">
+              <PropertyRef Name="buildOrderID" />
+            </Principal>
+            <Dependent Role="OrderBuilds">
+              <PropertyRef Name="buildOrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Component_Category">
+          <End Role="Category" Type="Self.Category" Multiplicity="1" />
+          <End Role="Component" Type="Self.Component" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category">
+              <PropertyRef Name="categoryID" />
+            </Principal>
+            <Dependent Role="Component">
+              <PropertyRef Name="categoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="RakitProEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BuildComponents" EntityType="Self.BuildComponents" />
+          <EntitySet Name="BuildOrder" EntityType="Self.BuildOrder" />
+          <EntitySet Name="Category" EntityType="Self.Category" />
+          <EntitySet Name="Component" EntityType="Self.Component" />
+          <EntitySet Name="OrderBuilds" EntityType="Self.OrderBuilds" />
+          <AssociationSet Name="FK_BuildComponents_Component" Association="Self.FK_BuildComponents_Component">
+            <End Role="Component" EntitySet="Component" />
+            <End Role="BuildComponents" EntitySet="BuildComponents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BuildComponents_OrderBuilds" Association="Self.FK_BuildComponents_OrderBuilds">
+            <End Role="OrderBuilds" EntitySet="OrderBuilds" />
+            <End Role="BuildComponents" EntitySet="BuildComponents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderBuilds_BuildOrder" Association="Self.FK_OrderBuilds_BuildOrder">
+            <End Role="BuildOrder" EntitySet="BuildOrder" />
+            <End Role="OrderBuilds" EntitySet="OrderBuilds" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Component_Category" Association="Self.FK_Component_Category">
+            <End Role="Category" EntitySet="Category" />
+            <End Role="Component" EntitySet="Component" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="RakitProModelStoreContainer" CdmEntityContainer="RakitProEntities">
+          <EntitySetMapping Name="BuildComponents">
+            <EntityTypeMapping TypeName="RakitProModel.BuildComponents">
+              <MappingFragment StoreEntitySet="BuildComponents">
+                <ScalarProperty Name="buildComponentsID" ColumnName="buildComponentsID" />
+                <ScalarProperty Name="orderBuildsID" ColumnName="orderBuildsID" />
+                <ScalarProperty Name="componentID" ColumnName="componentID" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+                <ScalarProperty Name="unitPrice" ColumnName="unitPrice" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BuildOrder">
+            <EntityTypeMapping TypeName="RakitProModel.BuildOrder">
+              <MappingFragment StoreEntitySet="BuildOrder">
+                <ScalarProperty Name="buildOrderID" ColumnName="buildOrderID" />
+                <ScalarProperty Name="buildOrderCode" ColumnName="buildOrderCode" />
+                <ScalarProperty Name="customerName" ColumnName="customerName" />
+                <ScalarProperty Name="customerPhone" ColumnName="customerPhone" />
+                <ScalarProperty Name="totalPrice" ColumnName="totalPrice" />
+                <ScalarProperty Name="orderDate" ColumnName="orderDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Category">
+            <EntityTypeMapping TypeName="RakitProModel.Category">
+              <MappingFragment StoreEntitySet="Category">
+                <ScalarProperty Name="categoryID" ColumnName="categoryID" />
+                <ScalarProperty Name="categoryName" ColumnName="categoryName" />
+                <ScalarProperty Name="isSingleUnit" ColumnName="isSingleUnit" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Component">
+            <EntityTypeMapping TypeName="RakitProModel.Component">
+              <MappingFragment StoreEntitySet="Component">
+                <ScalarProperty Name="componentID" ColumnName="componentID" />
+                <ScalarProperty Name="categoryID" ColumnName="categoryID" />
+                <ScalarProperty Name="componentName" ColumnName="componentName" />
+                <ScalarProperty Name="price" ColumnName="price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderBuilds">
+            <EntityTypeMapping TypeName="RakitProModel.OrderBuilds">
+              <MappingFragment StoreEntitySet="OrderBuilds">
+                <ScalarProperty Name="orderBuildsID" ColumnName="orderBuildsID" />
+                <ScalarProperty Name="buildOrderID" ColumnName="buildOrderID" />
+                <ScalarProperty Name="buildType" ColumnName="buildType" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+                <ScalarProperty Name="subtotal" ColumnName="subtotal" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
